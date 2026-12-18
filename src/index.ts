@@ -9,27 +9,13 @@ const app = new App({
 });
 
 (async () => {
-    app.event('member_joined_channel', async ({ event, say }) => {
-        if (event.channel === process.env.Channel_ID) {
-            await say(`Welcome <@${event.user}> i am super happy to have you here :D`)
-        }
-    });
-    app.message('!', async ({ message, say, client }) => {
-        if (
-            message.subtype === undefined ||
-            message.subtype === 'bot_message' ||
-            message.subtype === 'file_share' ||
-            message.subtype === 'thread_broadcast'
-        ) {
-            await say(`YO!`);
-
-            await client.reactions.add({
-                channel: message.channel,
-                timestamp: message.ts,
-                name: 'bangbang',
-            });
-        }
-    });
+    app.event('member_joined_channel', async ({ event, say, logger }) => {
+  logger.info('member_joined_channel fired:', event);
+  logger.info('expected channel:', process.env.Channel_ID);
+  if (event.channel === process.env.Channel_ID) {
+    await say(`Welcome <@${event.user}> i am super happy to have you here :D`);
+  }
+});
 
     await app.start(process.env.PORT || 3000);
 
